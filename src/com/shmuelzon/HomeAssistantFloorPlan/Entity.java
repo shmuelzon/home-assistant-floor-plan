@@ -586,9 +586,9 @@ public class Entity implements Comparable<Entity> {
         if (displayCondition == DisplayCondition.ALWAYS)
             return yaml;
 
-        String state_condition = "state_not: unavailable";
+        String state_condition = "state_not: 'unavailable'";
         if (displayCondition != DisplayCondition.AVAILABLE)
-            state_condition = "state: " + (displayCondition == DisplayCondition.WHEN_ON ? "on" : "off");
+            state_condition = "state: " + (displayCondition == DisplayCondition.WHEN_ON ? "'on'" : "'off'");
 
         return String.format(
             "  - type: conditional\n" +

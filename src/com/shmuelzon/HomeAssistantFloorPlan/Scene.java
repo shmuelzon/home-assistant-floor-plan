@@ -72,7 +72,7 @@ public class Scene {
         return String.format(
             "      - condition: state\n" +
             "        entity: sun.sun\n" +
-            "        state: %s\n",
+            "        state: '%s'\n",
             isDayTimeRender ? "above_horizon" : "below_horizon");
     }
 
@@ -89,19 +89,19 @@ public class Scene {
             condition += String.format(
                 "      - condition: state\n" +
                 "        entity: %s\n" +
-                "        state%s: '%s'\n",
+                "        state%s: %s\n",
                 entity.getName(),
                 displayConditionYaml.get(Arrays.asList(entitiesToShow.contains(entity), entity.getDisplayFurnitureCondition() == Entity.DisplayFurnitureCondition.STATE_EQUALS)),
-                entity.getDisplayFurnitureConditionValue());
+                Utils.yamlQuote(entity.getDisplayFurnitureConditionValue()));
         }
         for (Entity entity : entitiesToOpenClose) {
             condition += String.format(
                 "      - condition: state\n" +
                 "        entity: %s\n" +
-                "        state%s: '%s'\n",
+                "        state%s: %s\n",
                 entity.getName(),
                 displayConditionYaml.get(Arrays.asList(entitiesToOpen.contains(entity), entity.getOpenFurnitureCondition() == Entity.OpenFurnitureCondition.STATE_EQUALS)),
-                entity.getOpenFurnitureConditionValue());
+                Utils.yamlQuote(entity.getOpenFurnitureConditionValue()));
         }
 
         return condition;
