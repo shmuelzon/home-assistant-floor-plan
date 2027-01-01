@@ -213,8 +213,9 @@ public class Panel extends JPanel implements DialogView {
                             controller.render();
                             JOptionPane.showMessageDialog(null, resource.getString("HomeAssistantFloorPlan.Panel.info.finishedRendering.text"));
                         } catch (InterruptedException e) {
-                        } catch (Exception e) {
-                            JOptionPane.showMessageDialog(null, resource.getString("HomeAssistantFloorPlan.Panel.error.failedRendering.text") + " " + e);
+                        } catch (Throwable e) {
+                            /* Not only exceptions, as renderers throw an OutOfMemoryError when running out of native memory */
+                            showRenderingError(e);
                         }
                         EventQueue.invokeLater(new Runnable() {
                             public void run() {
@@ -241,6 +242,13 @@ public class Panel extends JPanel implements DialogView {
                 close();
             }
         });
+    }
+
+    private void showRenderingError(Throwable error) {
+        String message = resource.getString("HomeAssistantFloorPlan.Panel.error.failedRendering.text") + " " + error;
+        if (error instanceof OutOfMemoryError && "32".equals(System.getProperty("sun.arch.data.model")))
+            message += "\n\n" + resource.getString("HomeAssistantFloorPlan.Panel.error.outOfMemory32Bit.text");
+        JOptionPane.showMessageDialog(null, message);
     }
 
     private void showBrowseDialog() {
